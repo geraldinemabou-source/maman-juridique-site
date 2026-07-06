@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maman Juridique — Géraldine Maboumana · Brazzaville</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blanc: #ffffff;
+      --noir: #0e0e0e;
+      --or: #c9922a;
+      --or-clair: #f7ead6;
+      --or-pale: #fdf6ec;
+      --rose: #fdf8f4;
+      --gris: #6a6a6a;
+      --gris2: #f2f2f2;
+      --vert: #25D366;
+      --vin: #5c1a2a;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--noir);overflow-x:hidden;}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:200;
+      background:rgba(255,255,255,0.98);
+      border-bottom:1px solid #ece6de;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 5%;
+      box-shadow:0 2px 12px rgba(0,0,0,0.05);
+    }
+    .logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;line-height:1;}
+    .logo span{color:var(--or);}
+    .logo-tagline{font-family:'DM Sans',sans-serif;font-size:0.65rem;color:var(--gris);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+    nav a{margin-left:22px;text-decoration:none;color:var(--gris);font-size:0.85rem;font-weight:500;transition:color .2s;}
+    nav a:hover{color:var(--or);}
+    .header-btns{display:flex;align-items:center;gap:10px;}
+    .btn-call{
+      display:flex;align-items:center;gap:6px;
+      background:var(--or-clair);color:var(--or);
+      padding:8px 16px;border-radius:50px;
+      font-size:0.8rem;font-weight:700;text-decoration:none;
+      transition:background .2s;
+    }
+    .btn-call:hover{background:var(--or);color:#fff;}
+    .btn-wsp{
+      display:flex;align-items:center;gap:7px;
+      background:var(--vert);color:#fff;
+      padding:9px 18px;border-radius:50px;
+      font-size:0.8rem;font-weight:700;text-decoration:none;
+      transition:transform .15s,box-shadow .15s;
+    }
+    .btn-wsp:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(37,211,102,.35);}
+    .wico{width:16px;height:16px;fill:currentColor;flex-shrink:0;}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:94vh;
+      display:grid;grid-template-columns:1fr 1fr;
+      align-items:center;gap:0;
+      background:var(--blanc);
+    }
+    .hero-left{padding:60px 5% 60px 8%;}
+    .hero-kicker{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--vin);color:#fff;
+      padding:6px 16px;border-radius:50px;
+      font-size:0.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      margin-bottom:24px;
+    }
+    .hero h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.4rem,5vw,4rem);
+      line-height:1.12;color:var(--noir);
+    }
+    .hero h1 em{color:var(--or);font-style:italic;}
+    .hero-bio{
+      margin-top:6px;
+      font-size:0.82rem;font-weight:600;
+      color:var(--gris);letter-spacing:.04em;text-transform:uppercase;
+    }
+    .hero-tagline{
+      margin-top:20px;
+      font-size:1.08rem;font-weight:600;line-height:1.6;color:var(--noir);
+      border-left:3px solid var(--or);padding-left:14px;
+    }
+    .hero-tagline span{color:var(--or);}
+    .hero-desc{
+      margin-top:16px;color:var(--gris);
+      font-size:0.95rem;line-height:1.75;max-width:400px;
+    }
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+    .pill{
+      background:var(--gris2);color:var(--noir);
+      padding:6px 14px;border-radius:50px;font-size:0.8rem;font-weight:500;
+    }
+    .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
+    .btn-gold{
+      display:inline-flex;align-items:center;gap:9px;
+      background:var(--or);color:#fff;
+      padding:14px 28px;border-radius:50px;
+      font-size:0.95rem;font-weight:700;text-decoration:none;
+      box-shadow:0 6px 20px rgba(201,146,42,.3);
+      transition:background .2s,transform .15s;
+    }
+    .btn-gold:hover{background:#b07e20;transform:translateY(-2px);}
+    .btn-outline{
+      display:inline-flex;align-items:center;gap:9px;
+      background:transparent;color:var(--noir);
+      border:2px solid #ddd;
+      padding:13px 26px;border-radius:50px;
+      font-size:0.95rem;font-weight:700;text-decoration:none;
+      transition:border-color .2s,transform .15s;
+    }
+    .btn-outline:hover{border-color:var(--or);color:var(--or);transform:translateY(-2px);}
+
+    /* Photo hero */
+    .hero-right{
+      height:94vh;position:relative;
+      background:var(--or-pale);
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+    }
+    .hero-right img{
+      width:100%;height:100%;object-fit:cover;object-position:top;
+      opacity:.92;
+    }
+    .hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(14,14,14,.55) 0%,transparent 60%);
+    }
+    .hero-bottom-card{
+      position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+      background:#fff;border-radius:16px;padding:14px 22px;
+      box-shadow:0 10px 32px rgba(0,0,0,.15);
+      width:calc(100% - 40px);max-width:340px;
+      display:flex;align-items:center;gap:14px;
+    }
+    .hbc-dot{
+      width:46px;height:46px;border-radius:50%;
+      background:var(--or);display:flex;align-items:center;justify-content:center;
+      font-size:1.3rem;flex-shrink:0;
+    }
+    .hbc-text strong{display:block;font-size:0.9rem;}
+    .hbc-text span{font-size:0.78rem;color:var(--gris);}
+
+    /* ── TICKER ── */
+    .ticker{
+      background:var(--vin);color:#fff;
+      padding:12px 0;overflow:hidden;white-space:nowrap;
+    }
+    .ticker-track{display:inline-block;animation:tickanim 35s linear infinite;}
+    .ticker-track span{margin-right:56px;font-size:0.85rem;opacity:.9;}
+    @keyframes tickanim{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* ── SECTION COMMONS ── */
+    .s-label{font-size:0.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:8px;}
+    .s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.22;}
+    .s-sub{color:var(--gris);font-size:0.96rem;margin-top:10px;line-height:1.7;}
+    .center{text-align:center;}
+
+    /* ── 3 PILIERS ── */
+    .piliers{padding:80px 5%;background:var(--rose);}
+    .piliers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px;}
+    .pilier{
+      background:#fff;border-radius:22px;padding:36px 26px;
+      border:1px solid #ede8df;text-align:center;
+      transition:transform .2s,box-shadow .2s;
+    }
+    .pilier:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.08);}
+    .pilier-icon{font-size:2.6rem;margin-bottom:16px;}
+    .pilier h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:10px;}
+    .pilier p{font-size:0.88rem;color:var(--gris);line-height:1.65;}
+    .pilier-note{margin-top:12px;font-size:0.78rem;color:var(--or);font-style:italic;font-weight:600;}
+
+    /* ── BOUTIQUE SHOPPING ── */
+    .boutique{padding:80px 5%;background:#fff;}
+    .boutique-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;margin-top:48px;}
+    .card{
+      border-radius:20px;overflow:hidden;
+      border:1px solid #ede8df;background:#fff;
+      transition:transform .2s,box-shadow .2s;
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.09);}
+    .card img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+    .card-body{padding:18px;}
+    .card-tag{font-size:0.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or);}
+    .card-nom{font-family:'Cormorant Garamond',serif;font-size:1.15rem;margin-top:4px;}
+    .card-desc{font-size:0.83rem;color:var(--gris);margin-top:5px;line-height:1.5;}
+    .card-prix{font-size:1.1rem;font-weight:700;color:var(--or);margin-top:10px;}
+    .card-btn{
+      display:block;width:100%;margin-top:12px;padding:10px;
+      background:var(--or-clair);color:var(--or);
+      border:none;border-radius:10px;font-size:0.86rem;font-weight:700;
+      text-align:center;text-decoration:none;
+      transition:background .2s,color .2s;
+    }
+    .card-btn:hover{background:var(--or);color:#fff;}
+
+    /* ── BOUTIQUE PHYSIQUE ── */
+    .physique{
+      padding:80px 5%;
+      background:var(--noir);color:#fff;
+      display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+    }
+    .physique img{width:100%;border-radius:22px;aspect-ratio:4/3;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.5);}
+    .physique .s-label{color:var(--or);}
+    .physique .s-title{color:#fff;}
+    .physique .s-sub{color:rgba(255,255,255,.7);}
+    .ambiance-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+    .ambiance-item{
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px;text-align:center;
+    }
+    .ambiance-item .a-ico{font-size:1.6rem;margin-bottom:8px;}
+    .ambiance-item p{font-size:0.82rem;color:rgba(255,255,255,.8);line-height:1.5;}
+    .adresse-box{
+      margin-top:26px;
+      background:rgba(201,146,42,.15);border:1px solid var(--or);
+      border-radius:16px;padding:20px 22px;
+    }
+    .adresse-box .a-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:0.88rem;color:rgba(255,255,255,.85);}
+    .adresse-box .a-row:last-child{margin-bottom:0;}
+    .adresse-box .a-ico{font-size:1rem;margin-top:2px;flex-shrink:0;}
+    .adresse-box strong{color:var(--or);}
+    .physique-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+    .btn-wsp-dark{
+      display:inline-flex;align-items:center;gap:9px;
+      background:var(--vert);color:#fff;
+      padding:13px 26px;border-radius:50px;
+      font-size:0.9rem;font-weight:700;text-decoration:none;
+      transition:transform .15s;
+    }
+    .btn-wsp-dark:hover{transform:translateY(-2px);}
+    .btn-call-dark{
+      display:inline-flex;align-items:center;gap:9px;
+      background:#fff;color:var(--noir);
+      padding:13px 26px;border-radius:50px;
+      font-size:0.9rem;font-weight:700;text-decoration:none;
+      transition:transform .15s;
+    }
+    .btn-call-dark:hover{transform:translateY(-2px);}
+
+    /* ── GERALDINE ── */
+    .geraldine{
+      padding:80px 5%;background:var(--rose);
+      display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+    }
+    .geraldine-img-wrap{position:relative;}
+    .geraldine-img-wrap img{width:100%;border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:top;box-shadow:0 16px 48px rgba(0,0,0,.13);}
+    .g-badge{
+      position:absolute;bottom:-16px;right:-16px;
+      background:var(--or);color:#fff;
+      border-radius:16px;padding:16px 20px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:1rem;line-height:1.3;
+      box-shadow:0 8px 24px rgba(201,146,42,.4);
+    }
+    .bio-list{margin-top:26px;display:flex;flex-direction:column;gap:13px;}
+    .bio-row{display:flex;align-items:flex-start;gap:12px;font-size:0.9rem;color:var(--noir);}
+    .bio-row .b-ico{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+    .bio-row strong{color:var(--or);}
+
+    /* ── HUMOUR & CONSEILS ── */
+    .conseils{padding:80px 5%;background:#fff;}
+    .conseils-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:22px;margin-top:48px;}
+    .conseil{
+      background:var(--rose);border-radius:18px;padding:26px 22px;
+      border:1px solid #ede8df;
+    }
+    .conseil .c-ico{font-size:1.7rem;margin-bottom:12px;}
+    .conseil h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;margin-bottom:8px;}
+    .conseil p{font-size:0.87rem;color:var(--gris);line-height:1.65;}
+    .conseil-note{margin-top:10px;font-size:0.78rem;color:var(--or);font-style:italic;}
+
+    /* ── TÉMOIGNAGES ── */
+    .temoignages{padding:80px 5%;background:var(--noir);}
+    .temoignages .s-label{color:var(--or);}
+    .temoignages .s-title{color:#fff;}
+    .temoignages .s-sub{color:rgba(255,255,255,.6);}
+    .t-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:48px;}
+    .temoignage{
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+      border-radius:18px;padding:26px;
+    }
+    .stars{color:var(--or);margin-bottom:10px;}
+    .temoignage p{font-size:0.9rem;color:rgba(255,255,255,.85);line-height:1.65;}
+    .auteur{margin-top:14px;font-size:0.82rem;font-weight:700;color:var(--or);}
+
+    /* ── CTA FINAL ── */
+    .cta{
+      padding:90px 5%;text-align:center;
+      background:linear-gradient(135deg,var(--or-clair) 0%,#fff 100%);
+    }
+    .cta h2{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.9rem,4vw,3rem);
+      max-width:580px;margin:0 auto;line-height:1.2;
+    }
+    .cta h2 em{color:var(--or);font-style:italic;}
+    .cta p{color:var(--gris);margin:16px auto 0;max-width:440px;line-height:1.7;}
+    .cta-contacts{
+      margin-top:28px;display:flex;justify-content:center;flex-wrap:wrap;gap:16px;
+    }
+    .contact-chip{
+      display:flex;align-items:center;gap:8px;
+      background:#fff;border:1px solid #ddd;
+      padding:10px 20px;border-radius:50px;
+      font-size:0.88rem;font-weight:600;color:var(--noir);
+      text-decoration:none;transition:border-color .2s,color .2s;
+    }
+    .contact-chip:hover{border-color:var(--or);color:var(--or);}
+    .cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:24px;}
+    .btn-wsp-big{
+      display:inline-flex;align-items:center;gap:12px;
+      background:var(--vert);color:#fff;
+      padding:16px 36px;border-radius:50px;
+      font-size:1rem;font-weight:700;text-decoration:none;
+      box-shadow:0 8px 24px rgba(37,211,102,.35);
+      transition:transform .15s;
+    }
+    .btn-wsp-big:hover{transform:translateY(-2px);}
+    .btn-visit{
+      display:inline-flex;align-items:center;gap:12px;
+      background:var(--noir);color:#fff;
+      padding:16px 36px;border-radius:50px;
+      font-size:1rem;font-weight:700;text-decoration:none;
+      transition:transform .15s,background .2s;
+    }
+    .btn-visit:hover{background:var(--or);transform:translateY(-2px);}
+
+    /* ── FOOTER ── */
+    footer{
+      background:var(--noir);color:rgba(255,255,255,.45);
+      padding:36px 5%;text-align:center;font-size:0.8rem;
+    }
+    footer strong{color:var(--or);}
+    footer .f-row{margin-top:8px;}
+
+    /* ── FLOAT WSP ── */
+    .wsp-float{
+      position:fixed;bottom:26px;right:26px;z-index:300;
+      background:var(--vert);color:#fff;
+      width:58px;height:58px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      text-decoration:none;
+      box-shadow:0 6px 22px rgba(37,211,102,.5);
+      animation:wsp-pulse 2.2s infinite;
+    }
+    @keyframes wsp-pulse{
+      0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}
+      50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero-right{height:60vw;min-height:300px;}
+      .piliers-grid{grid-template-columns:1fr;}
+      .physique{grid-template-columns:1fr;}
+      .geraldine{grid-template-columns:1fr;}
+      nav{display:none;}
+      .header-btns .btn-call{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Maman <span>Juridique</span>
+    <div class="logo-tagline">On échange · On apprend · On sourit</div>
+  </div>
+  <nav>
+    <a href="#univers">Univers</a>
+    <a href="#boutique">Shopping</a>
+    <a href="#physique">Boutique</a>
+    <a href="#moi">Géraldine</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="header-btns">
+    <a href="tel:+242069424494" class="btn-call">📞 Appeler</a>
+    <a href="https://wa.me/242069424494" target="_blank" class="btn-wsp">
+      <svg class="wico" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.057 23.17l5.501-1.444A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.812 9.812 0 01-5.001-1.37l-.359-.212-3.265.857.873-3.183-.233-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+      WhatsApp Business
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-kicker">🇨🇬 Brazzaville · Makélékélé</div>
+    <h1>Maman<br><em>Juridique</em></h1>
+    <div class="hero-bio">Géraldine Maboumana</div>
+    <div class="hero-tagline">
+      <span>On échange.</span> On apprend. On sourit.<br>
+      Humour · Conseil · Shopping
+    </div>
+    <p class="hero-desc">
+      Bienvenue dans mon univers ! Mode, parfums, couples, sandales, conseils de vie et une boutique physique chaleureuse pour se retrouver autour d'un verre. Tout ça, c'est <strong>Maman Juridique</strong>. 💛
+    </p>
+    <div class="hero-pills">
+      <span class="pill">😂 Humour</span>
+      <span class="pill">💡 Conseils</span>
+      <span class="pill">👗 Mode</span>
+      <span class="pill">🧴 Musks</span>
+      <span class="pill">👠 Sandales</span>
+      <span class="pill">💑 Couples</span>
+      <span class="pill">🍷 Ambiance</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20viens%20de%20visiter%20ton%20site%20et%20je%20veux%20en%20savoir%20plus%20🛍️" target="_blank" class="btn-gold">
+        <svg class="wico" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.057 23.17l5.501-1.444A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.812 9.812 0 01-5.001-1.37l-.359-.212-3.265.857.873-3.183-.233-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+        Commander sur WhatsApp
+      </a>
+      <a href="#physique" class="btn-outline">📍 Voir la boutique</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=80" alt="Mode élégante femme"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-bottom-card">
+      <div class="hbc-dot">🏪</div>
+      <div class="hbc-text">
+        <strong>Ets OB-Leon GM · Chez Maman Juridique</strong>
+        <span>Av. Fulbert Youlou n°1058 · Makélékélé Matour</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>😂 « Mon mari demande pourquoi j'achète encore — j'ai dit : c'est pour l'économie nationale ! »</span>
+    <span>🧴 Musks & Parfums · Mode · Couples · Sandales</span>
+    <span>💡 « Bien s'habiller, c'est se respecter avant de respecter les autres. »</span>
+    <span>🍷 Boutique physique ouverte · Ambiance · Bon vin · Prise en charge sur place</span>
+    <span>😂 « Si tu ressembles encore à hier… on n'a pas encore parlé ! »</span>
+    <span>📍 Av. Fulbert Youlou n°1058 · Makélékélé · Brazzaville 🇨🇬</span>
+    <span>😂 « Mon mari demande pourquoi j'achète encore — j'ai dit : c'est pour l'économie nationale ! »</span>
+    <span>🧴 Musks & Parfums · Mode · Couples · Sandales</span>
+    <span>💡 « Bien s'habiller, c'est se respecter avant de respecter les autres. »</span>
+    <span>🍷 Boutique physique ouverte · Ambiance · Bon vin · Prise en charge sur place</span>
+    <span>😂 « Si tu ressembles encore à hier… on n'a pas encore parlé ! »</span>
+    <span>📍 Av. Fulbert Youlou n°1058 · Makélékélé · Brazzaville 🇨🇬</span>
+  </div>
+</div>
+
+<!-- 3 PILIERS -->
+<section class="piliers" id="univers">
+  <div class="center">
+    <div class="s-label">Mon univers</div>
+    <h2 class="s-title">Tout ce que tu vas trouver ici</h2>
+    <p class="s-sub" style="max-width:520px;margin:10px auto 0;">Comme sur TikTok, ici c'est trois choses : du rire, du bon sens, et du style. Bienvenue chez Maman Juridique.</p>
+  </div>
+  <div class="piliers-grid">
+    <div class="pilier">
+      <div class="pilier-icon">😂</div>
+      <h3>Humour</h3>
+      <p>La vie congolaise racontée avec le sourire. Des situations du quotidien tellement vraies qu'on ne peut qu'éclater de rire — et parfois pleurer aussi, mais de joie !</p>
+      <div class="pilier-note">« Maman Juridique a la réplique pour tout ! »</div>
+    </div>
+    <div class="pilier">
+      <div class="pilier-icon">💡</div>
+      <h3>Conseil</h3>
+      <p>Relations, famille, vie en couple, travail, attitude… Des vérités qu'on n'ose pas dire, dites avec bienveillance, sans filtre et avec amour.</p>
+      <div class="pilier-note">« Elle parle et on se reconnaît toujours ! »</div>
+    </div>
+    <div class="pilier">
+      <div class="pilier-icon">🛍️</div>
+      <h3>Shopping</h3>
+      <p>Mode femme & homme, ensembles couples, musks, sandales, et bien d'autres surprises. En ligne ou sur place à Makélékélé — le choix t'appartient !</p>
+      <div class="pilier-note">« Qualité testée, approuvée, portée ! »</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOUTIQUE SHOPPING -->
+<section class="boutique" id="boutique">
+  <div class="center">
+    <div class="s-label">Shopping en ligne</div>
+    <h2 class="s-title">La boutique Maman Juridique</h2>
+    <p class="s-sub" style="max-width:500px;margin:10px auto 0;">Mode, parfums, couples, sandales… commande via WhatsApp Business et récupère en boutique ou reçois en livraison.</p>
+  </div>
+  <div class="boutique-grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80" alt="Robe femme"/>
+      <div class="card-body">
+        <div class="card-tag">👗 Mode Femme</div>
+        <div class="card-nom">Robe Soirée Lumière</div>
+        <div class="card-desc">Coupe ajustée, tissus premium. Pour briller lors de toutes tes sorties.</div>
+        <div class="card-prix">25 000 FCFA</div>
+        <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20veux%20la%20Robe%20Soirée%20Lumière%20🌟" target="_blank" class="card-btn">Commander via WhatsApp Business</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1621184455862-c163dfb30e0f?w=500&q=80" alt="Ensemble couple"/>
+      <div class="card-body">
+        <div class="card-tag">💑 Ensemble Couple</div>
+        <div class="card-nom">Duo Amour & Style</div>
+        <div class="card-desc">Assortis, élégants, inoubliables. Pour les couples qui osent se montrer ensemble !</div>
+        <div class="card-prix">45 000 FCFA</div>
+        <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20veux%20l'Ensemble%20Couple%20Duo%20Amour%20&%20Style%20💑" target="_blank" class="card-btn">Commander via WhatsApp Business</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500&q=80" alt="Parfum musk"/>
+      <div class="card-body">
+        <div class="card-tag">🧴 Musks & Parfums</div>
+        <div class="card-nom">Collection Senteurs</div>
+        <div class="card-desc">Des musks envoûtants pour sentir bon toute la journée. Hommes & Femmes.</div>
+        <div class="card-prix">8 000 FCFA</div>
+        <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20veux%20des%20infos%20sur%20les%20Musks%20et%20Parfums%20🧴" target="_blank" class="card-btn">Commander via WhatsApp Business</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80" alt="Sandales"/>
+      <div class="card-body">
+        <div class="card-tag">👡 Sandales H & F</div>
+        <div class="card-nom">Sandales Confort Chic</div>
+        <div class="card-desc">Hommes et femmes. Idéales pour la chaleur de Brazzaville — belles et confortables.</div>
+        <div class="card-prix">15 000 FCFA</div>
+        <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20veux%20des%20sandales%20(H%2FF)%20👡" target="_blank" class="card-btn">Commander via WhatsApp Business</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=500&q=80" alt="Robe wax"/>
+      <div class="card-body">
+        <div class="card-tag">🌍 Afrique Chic</div>
+        <div class="card-nom">Robe Wax Moderne</div>
+        <div class="card-desc">Nos racines revisitées. Motifs africains, coupe contemporaine — porter sa fierté.</div>
+        <div class="card-prix">18 000 FCFA</div>
+        <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20veux%20la%20Robe%20Wax%20Moderne%20🌍" target="_blank" class="card-btn">Commander via WhatsApp Business</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1551803091-e20673f15770?w=500&q=80" alt="Tailleur"/>
+      <div class="card-body">
+        <div class="card-tag">💼 Mode Bureau</div>
+        <div class="card-nom">Tailleur Femme Power</div>
+        <div class="card-desc">Confiante du bureau à la soirée. Élégance sans compromis.</div>
+        <div class="card-prix">32 000 FCFA</div>
+        <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20veux%20le%20Tailleur%20Femme%20Power%20💼" target="_blank" class="card-btn">Commander via WhatsApp Business</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOUTIQUE PHYSIQUE -->
+<section class="physique" id="physique">
+  <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800&q=80" alt="Boutique ambiance"/>
+  <div>
+    <div class="s-label">Viens nous voir</div>
+    <h2 class="s-title" style="color:#fff;">La boutique physique<br><em style="color:var(--or);font-style:italic;font-family:'Cormorant Garamond',serif;">Ets OB-Leon GM</em></h2>
+    <p class="s-sub">Pas juste une boutique — un endroit où on se pose, on échange, on se régale et on repart bien habillée. Chez Maman Juridique, on accueille à bras ouverts. 🤗</p>
+    <div class="ambiance-grid">
+      <div class="ambiance-item">
+        <div class="a-ico">🛍️</div>
+        <p>Retrait de tes commandes sur place</p>
+      </div>
+      <div class="ambiance-item">
+        <div class="a-ico">☕</div>
+        <p>Prendre un pot entre amies</p>
+      </div>
+      <div class="ambiance-item">
+        <div class="a-ico">🍷</div>
+        <p>Un bon vin dans une belle ambiance</p>
+      </div>
+      <div class="ambiance-item">
+        <div class="a-ico">🎁</div>
+        <p>Des surprises qui t'attendent</p>
+      </div>
+    </div>
+    <div class="adresse-box">
+      <div class="a-row"><span class="a-ico">📍</span><span><strong>Av. Fulbert Youlou n°1058</strong><br>Makélékélé Matour · Brazzaville 🇨🇬</span></div>
+      <div class="a-row"><span class="a-ico">🏪</span><span><strong>Ets OB-Leon GM</strong> chez Maman Juridique</span></div>
+      <div class="a-row"><span class="a-ico">📞</span><span>Appel : <strong>+242 069 424 494</strong></span></div>
+      <div class="a-row"><span class="a-ico">💬</span><span>WhatsApp Business : <strong>+242 069 424 494</strong></span></div>
+    </div>
+    <div class="physique-btns">
+      <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20veux%20passer%20à%20la%20boutique%20📍" target="_blank" class="btn-wsp-dark">
+        <svg class="wico" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.057 23.17l5.501-1.444A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.812 9.812 0 01-5.001-1.37l-.359-.212-3.265.857.873-3.183-.233-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+        Prévenir avant de venir
+      </a>
+      <a href="tel:+242069424494" class="btn-call-dark">📞 Appeler directement</a>
+    </div>
+  </div>
+</section>
+
+<!-- GERALDINE -->
+<section class="geraldine" id="moi">
+  <div class="geraldine-img-wrap">
+    <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=700&q=80" alt="Géraldine Maboumana"/>
+    <div class="g-badge">Maman Juridique<br><span style="font-size:.8rem;opacity:.85;">sur TikTok & réseaux</span></div>
+  </div>
+  <div>
+    <div class="s-label">À propos</div>
+    <h2 class="s-title">Je suis Géraldine<br>Maboumana</h2>
+    <p class="s-sub">Connue sous le nom de <strong style="color:var(--or)">Maman Juridique</strong> sur TikTok et tous les réseaux sociaux. Je crée du contenu qui fait sourire, réfléchir et avancer — avec une bonne dose d'humour congolais pur et authentique. 💛</p>
+    <div class="bio-list">
+      <div class="bio-row"><span class="b-ico">📍</span><span>Résidant à <strong>Brazzaville, Congo 🇨🇬</strong></span></div>
+      <div class="bio-row"><span class="b-ico">🎵</span><span>TikTok & Réseaux sous <strong>@Maman Juridique</strong></span></div>
+      <div class="bio-row"><span class="b-ico">🏪</span><span>Boutique physique : <strong>Ets OB-Leon GM · Makélékélé</strong></span></div>
+      <div class="bio-row"><span class="b-ico">📞</span><span>Appel : <strong>+242 069 424 494</strong></span></div>
+      <div class="bio-row"><span class="b-ico">💬</span><span>WhatsApp Business : <strong>+242 069 424 494</strong></span></div>
+      <div class="bio-row"><span class="b-ico">💛</span><span><em>On échange, on apprend, on sourit.</em></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HUMOUR & CONSEILS -->
+<section class="conseils">
+  <div class="center">
+    <div class="s-label">Humour & Conseils</div>
+    <h2 class="s-title">Les vérités de Maman Juridique</h2>
+    <p class="s-sub" style="max-width:500px;margin:10px auto 0;">Ce que tu viens chercher sur TikTok… maintenant aussi ici ! 😄</p>
+  </div>
+  <div class="conseils-grid">
+    <div class="conseil">
+      <div class="c-ico">👗</div>
+      <h3>La règle du miroir</h3>
+      <p>Avant de sortir, retourne-toi et demande-toi : est-ce que je suis prête à croiser mon ex ? Si oui — tu es absolument parfaite, ma chérie !</p>
+      <div class="conseil-note">😂 Validé par toutes les clientes</div>
+    </div>
+    <div class="conseil">
+      <div class="c-ico">💑</div>
+      <h3>Les couples assortis</h3>
+      <p>Un couple assorti, c'est pas juste beau — c'est un message. Ça dit : « On s'est choisis ET on a le même goût. » Double victoire !</p>
+      <div class="conseil-note">💛 Conseil Maman Juridique certifié</div>
+    </div>
+    <div class="conseil">
+      <div class="c-ico">🧴</div>
+      <h3>Sentir bon, c'est vital</h3>
+      <p>On oublie souvent le parfum, mais lui n'oublie jamais de parler avant toi. Ton musk arrive, tes sourires suivent. C'est la physique des relations !</p>
+      <div class="conseil-note">😂 Conseil olfactif garanti</div>
+    </div>
+    <div class="conseil">
+      <div class="c-ico">💡</div>
+      <h3>S'habiller = se respecter</h3>
+      <p>Comment tu t'habilles dit tout de toi avant même que tu ouvres la bouche. Parle bien de toi dès le premier regard. Toujours.</p>
+      <div class="conseil-note">✨ Vérité universelle</div>
+    </div>
+    <div class="conseil">
+      <div class="c-ico">🍷</div>
+      <h3>Prendre un pot, c'est sacré</h3>
+      <p>Les meilleurs échanges se passent autour d'un verre. Viens à la boutique, on rigole, on se conseille et on repart transformée — et bien habillée !</p>
+      <div class="conseil-note">🏪 Disponible à Makélékélé</div>
+    </div>
+    <div class="conseil">
+      <div class="c-ico">😂</div>
+      <h3>Le budget vêtements</h3>
+      <p>Mon mari dit que j'ai trop de vêtements. Je lui ai répondu : « C'est parce que tu ne m'emmènes pas assez sortir pour les porter tous ! »</p>
+      <div class="conseil-note">🤣 Humour 100% vécu</div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="temoignages">
+  <div class="center">
+    <div class="s-label">Elles témoignent</div>
+    <h2 class="s-title">Ce que disent nos clientes</h2>
+    <p class="s-sub" style="max-width:480px;margin:10px auto 0;">Clientes satisfaites, abonnées ravies — elles parlent mieux que n'importe quelle pub !</p>
+  </div>
+  <div class="t-grid">
+    <div class="temoignage">
+      <div class="stars">★★★★★</div>
+      <p>« Maman Juridique c'est ma dose de bonne humeur sur TikTok ET mes vêtements préférés. J'ai commandé l'ensemble couple et on a cartonné à la fête ! »</p>
+      <div class="auteur">— Sandra M., Moungali 🇨🇬</div>
+    </div>
+    <div class="temoignage">
+      <div class="stars">★★★★★</div>
+      <p>« J'ai récupéré mes sandales en boutique, on a bu un verre avec Géraldine et je suis repartie avec encore deux articles. L'ambiance est incroyable ! »</p>
+      <div class="auteur">— Christelle B., Bacongo 🇨🇬</div>
+    </div>
+    <div class="temoignage">
+      <div class="stars">★★★★★</div>
+      <p>« Le musk que j'ai acheté… mes collègues ont cru que c'était un parfum de Paris. Je les ai laissés croire. Merci Maman Juridique ! 😂 »</p>
+      <div class="auteur">— Joëlle K., Poto-Poto 🇨🇬</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta" id="contact">
+  <div class="s-label center">Parlons-nous</div>
+  <h2>Prête à rejoindre<br>l'univers <em>Maman Juridique</em> ?</h2>
+  <p>Pour commander, passer à la boutique, avoir un conseil ou juste dire bonjour — on est là pour toi, toujours avec le sourire. 💛</p>
+  <div class="cta-contacts">
+    <a href="tel:+242069424494" class="contact-chip">📞 +242 069 424 494</a>
+    <a href="https://wa.me/242069424494" target="_blank" class="contact-chip">
+      <svg class="wico" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.057 23.17l5.501-1.444A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.812 9.812 0 01-5.001-1.37l-.359-.212-3.265.857.873-3.183-.233-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+      WhatsApp Business
+    </a>
+    <a href="#physique" class="contact-chip">📍 Av. Fulbert Youlou n°1058 · Makélékélé</a>
+  </div>
+  <div class="cta-btns">
+    <a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20Je%20viens%20de%20visiter%20ton%20site%20et%20je%20veux%20commander%20🛍️" target="_blank" class="btn-wsp-big">
+      <svg class="wico" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.057 23.17l5.501-1.444A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.812 9.812 0 01-5.001-1.37l-.359-.212-3.265.857.873-3.183-.233-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+      Commander sur WhatsApp Business
+    </a>
+    <a href="tel:+242069424494" class="btn-visit">📞 Appeler Géraldine</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Maman Juridique</strong> — Géraldine Maboumana · Brazzaville, Congo 🇨🇬</p>
+  <p class="f-row"><strong>Ets OB-Leon GM chez Maman Juridique</strong> · Av. Fulbert Youlou n°1058 · Makélékélé Matour</p>
+  <p class="f-row">On échange · On apprend · On sourit &nbsp;|&nbsp; 📞 WhatsApp Business : +242 069 424 494</p>
+</footer>
+
+<!-- BOUTON FLOTTANT WSP -->
+<a href="https://wa.me/242069424494?text=Bonjour%20Maman%20Juridique%20!%20🛍️" target="_blank" class="wsp-float" title="WhatsApp Business Maman Juridique">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.532 5.845L.057 23.17l5.501-1.444A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.812 9.812 0 01-5.001-1.37l-.359-.212-3.265.857.873-3.183-.233-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+</a>
+
+</body>
+</html>
